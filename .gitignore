@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite*
+*.part
+.DS_Store
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/modelllager-worker-*
+build/
+*.spec
+.env
+artifacts/

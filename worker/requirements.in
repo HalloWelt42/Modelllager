@@ -1,0 +1,2 @@
+huggingface_hub>=1.0,<2
+pyinstaller>=6,<7

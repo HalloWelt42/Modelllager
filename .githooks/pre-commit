@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+python3 tools/check_staged.py
+case "$(git diff --cached --name-only)" in
+  *worker/*|*tests/*|*tools/*|*.githooks/*|*src/lib/appearance.ts*|*src/lib/catalogue.ts*|*src/lib/preferences.ts*) npm test ;;
+esac
+case "$(git diff --cached --name-only)" in
+  *src-tauri/src/*|*src-tauri/capabilities/*) cargo test --offline --locked --manifest-path src-tauri/Cargo.toml ;;
+esac
+case "$(git diff --cached --name-only)" in
+  *src/*|*package.json*|*package-lock.json*|*tsconfig.json*) npm run check ;;
+esac

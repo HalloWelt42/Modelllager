@@ -1,0 +1,19 @@
+[package]
+name = "modelllager"
+version = "0.10.0"
+description = "Bestand der KI-Modelle: Ablage, Mac und LM Studio"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-window-state = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

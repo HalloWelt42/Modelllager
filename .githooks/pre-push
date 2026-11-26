@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+# Das private Repo verlässt diesen Rechner nie; öffentlich wird nur der gefilterte Stand (tools/oeffentlich.py, KI-51)
+if [ -f .privat ]; then
+  echo "Abbruch: Dieses Repo ist privat und wird nie hochgeladen. Veröffentlichen: python3 tools/oeffentlich.py --hochladen" >&2
+  exit 1
+fi
+npm run verify
